@@ -13,10 +13,14 @@ import os
 # people: the plants are the only ones in the office still growing, because
 # they are the only ones actually looked after. The laugh lands on the
 # comparison, not on a stock office phrase.
-ENTRY = (
-    "Our office plants get sunlight, water, and regular check-ins — "
-    "no wonder they're the only ones in this office still growing."
-)
+def build_entry() -> str:
+    """Compose the one-liner from setup and punchline."""
+    setup = "Our office plants get sunlight, water, and regular check-ins — "
+    punchline = "no wonder they're the only ones in this office still growing."
+    return setup + punchline
+
+
+ENTRY = build_entry()
 
 MAX_CHARS = 280
 
@@ -44,7 +48,10 @@ def write_entry(entry: str, out_dir: str | None = None) -> str:
 
 def main() -> None:
     validate_entry(ENTRY)
-    write_entry(ENTRY)
+    target = write_entry(ENTRY)
+    with open(target, encoding="utf-8", newline="") as f:
+        if f.read() != ENTRY:
+            raise ValueError("entry.txt does not match the validated entry")
 
 
 if __name__ == "__main__":
